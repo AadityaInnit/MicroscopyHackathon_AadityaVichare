@@ -33,6 +33,7 @@ python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python src/agent_microscopist.py --sample brass --model claude-opus-5-5 --tag query_cu_relief \
     --query "Find Cu-rich regions with notable surface relief and recommend where to measure roughness"   # Task 3
 .venv/bin/python scripts/05_make_slides.py           # slide deck -> deliverables/ (PDF + PPTX)
+.venv/bin/python scripts/06_make_summary_doc.py      # 2-page project summary -> deliverables/ (PDF + DOCX)
 
 # offline tests (no API key, ~7 s; data-dependent tests skip if the dataset is absent)
 .venv/bin/python -m unittest discover -s tests -v
@@ -365,7 +366,8 @@ tokens were cache reads or writes.
 | `scripts/03_evaluate_find_it.py` | blind ROI recovery and baselines → `outputs/evaluation/` |
 | `scripts/04_make_figures.py` | submission figures and summary table → `outputs/figures/` |
 | `scripts/05_make_slides.py` | builds the 6-slide deck → `deliverables/Find_It_Measure_It_Slides.{pdf,pptx}` |
+| `scripts/06_make_summary_doc.py` | builds the 2-page summary → `deliverables/Find_It_Measure_It_Project_Summary.{pdf,docx}` |
 | `tests/test_correlative.py` | 29 offline unit tests (no API key) |
-| `deliverables/` | slide deck (PDF, PPTX) and per-slide preview PNGs |
+| `deliverables/` | slide deck (PDF, PPTX), per-slide preview PNGs, 2-page project summary (PDF, DOCX) |
 | `SLIDES.md` | outline and bullet points for the 6 submission slides |
 | `requirements.txt`, `.gitignore` | dependencies; excludes the raw dataset, venv, caches and superseded runs |
